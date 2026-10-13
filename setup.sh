@@ -10,10 +10,8 @@ fi
 # dirs
 mkdir -p ${HOME}/.claude
 mkdir -p ${HOME}/.config/gh
-mkdir -p ${HOME}/.config/omz
-
 # shell
-cp -n .config/omz/*.zsh ${HOME}/.config/omz/
+cp -n .config/omz/*.zsh ~/.oh-my-zsh/custom/
 chmod +x ${HOME}/.config/omz/*.zsh
 
 # git / gh  
