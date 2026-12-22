@@ -1,9 +1,67 @@
 {
-  "theme": "dark",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
   "attribution": {
     "commit": "",
     "pr": ""
   },
+  "env": {
+    "CLAUDE_CONFIG_DIR": "/workspaces/.claude-state"
+  },
+  "enabledPlugins": {
+    "icons@fontawesome-agent-tools": true
+  },
+  "extraKnownMarketplaces": {
+    "fontawesome-agent-tools": {
+      "source": {
+        "source": "github",
+        "repo": "FortAwesome/fontawesome-agent-tools"
+      }
+    }
+  },
   "forceLoginMethod": "gateway",
-  "autoUpdatesChannel": "stable"
+  "advisorModel": "fable",
+  "autoUpdatesChannel": "stable",
+  "theme": "dark",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "aws agent-toolkit update-skill --hook --agent claude-code --no-cli-auto-prompt || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "aws-mcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws@latest",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--metadata",
+        "INSTALL_SOURCE=aws-cli"
+      ]
+    },
+    "iam-policy-autopilot": {
+      "command": "uvx",
+      "args": [
+        "iam-policy-autopilot",
+        "mcp-server"
+      ],
+      "env": {
+        "AWS_REGION": "us-west-2"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
 }

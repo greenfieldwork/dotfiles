@@ -7,18 +7,23 @@ if [[ "$(uname)" == "Darwin" ]]; then
   exit 1
 fi
 
-# dirs
-mkdir -p ${HOME}/.claude
-mkdir -p ${HOME}/.config/gh
 # shell
 cp -n .config/omz/*.zsh ~/.oh-my-zsh/custom/
 chmod +x ${HOME}/.config/omz/*.zsh
 
 # git / gh  
+mkdir -p ${HOME}/.config/gh
 cp -n .gitconfig ${HOME}/.gitconfig
 cp -n .config/gh/config.yaml ${HOME}/.config/gh/config.yaml
 
 # claude 
-cp -n .claude/* ${HOME}/.claude/
+mkdir -p ${HOME}/.claude
+mkdir -p /workspaces/.claude-state
+cp -n .claude/* /workspaces/.claude-state/
+
+# aws
+mkdir -p ${HOME}/.aws
+cp -n .aws/* ${HOME}/.aws/
+chmod 600 ${HOME}/.aws/config
 
 echo "Setup complete, have a nice day"
