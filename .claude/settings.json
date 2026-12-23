@@ -2,7 +2,8 @@
   "permissions": {
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./.env.*)",
+      "Bash(gh)"
     ]
   },
   "attribution": {
@@ -39,28 +40,5 @@
         ]
       }
     ]
-  },
-  "mcpServers": {
-    "aws-mcp": {
-      "command": "uvx",
-      "args": [
-        "mcp-proxy-for-aws@latest",
-        "https://aws-mcp.us-east-1.api.aws/mcp",
-        "--metadata",
-        "INSTALL_SOURCE=aws-cli"
-      ]
-    },
-    "iam-policy-autopilot": {
-      "command": "uvx",
-      "args": [
-        "iam-policy-autopilot",
-        "mcp-server"
-      ],
-      "env": {
-        "AWS_REGION": "us-west-2"
-      },
-      "disabled": false,
-      "autoApprove": []
-    }
   }
 }
