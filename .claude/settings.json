@@ -23,7 +23,6 @@
       }
     }
   },
-  "forceLoginMethod": "gateway",
   "advisorModel": "fable",
   "autoUpdatesChannel": "stable",
   "theme": "dark",
